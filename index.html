@@ -1,0 +1,193 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WP.Store | Catalogue Complet par Mbowou Pefete Yanick Paulin</title>
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #ff0000;
+            --dark: #000000;
+            --bg-body: #f8fafc;
+            --white: #ffffff;
+            --radius: 25px; /* Taille de l'arrondi conservée */
+            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-body); margin: 0; overflow-x: hidden; }
+
+
+        /* --- NAVIGATION --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 20px 5%;
+            position: sticky; top: 0; z-index: 1000;
+            border-bottom: 4px solid var(--accent);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-weight: 800; font-size: 1.6rem; color: var(--accent); text-transform: uppercase; }
+        .cart-container { position: relative; cursor: pointer; }
+        .cart-badge { position: absolute; top: -8px; right: -12px; background: var(--accent); color: white; font-size: 0.7rem; pad
+
+
+        /* --- HERO & RECHERCHE --- */
+        .hero { padding: 60px 5% 30px; text-align: center; max-width: 900px; margin: 0 auto; }
+        .hero h1 { font-size: clamp(2rem, 8vw, 3.5rem); font-weight: 800; margin-bottom: 20px; }
+        .search-bar { width: 100%; max-width: 650px; padding: 18px 30px; border-radius: 50px; border: 2px solid #eee; font-size: 1
+        .search-bar:focus { border-color: var(--accent); box-shadow: 0 10px 25px rgba(255,0,0,0.1); }
+
+
+        /* --- GRILLE D'ARTICLES (TAILLE RÉDUITE À 280px) --- */
+        .product-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 30px; padding: 40px 5% 80px; 
+        }
+        
+        .product-card { 
+            background: var(--white); border-radius: var(--radius); padding: 15px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05); transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+        .product-card:hover { transform: translateY(-10px); border-color: var(--accent); }
+
+
+        .img-box { width: 100%; height: 280px; overflow: hidden; border-radius: 18px; }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.8s; }
+        .product-card:hover img { transform: scale(1.1); }
+
+
+        .price { font-weight: 800; font-size: 1.5rem; color: var(--accent); margin: 15px 0; display: block; }
+        .btn-buy { width: 100%; background: var(--dark); color: white; border: none; padding: 15px; border-radius: 12px; font-weig
+        .product-card:hover .btn-buy { background: var(--accent); }
+
+
+        /* --- SECTION AVIS --- */
+        .testimonials { background: #000; color: white; padding: 80px 5%; text-align: center; }
+        .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
+        .testi-card { background: #0a0a0a; padding: 35px; border-radius: 25px; border-top: 5px solid var(--accent); }
+
+
+        /* --- FOOTER FINAL --- */
+        footer { background: #000; color: #fff; padding: 80px 5% 40px; text-align: center; border-top: 1px solid #111; }
+        .author-name { font-size: 2rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; }
+        .school-tag { color: var(--accent); font-weight: 600; font-size: 1.2rem; margin: 10px 0 50px; display: block; }
+
+
+        .footer-links { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+            gap: 40px; border-top: 1px solid #222; padding-top: 40px; text-align: left; 
+            max-width: 1200px; margin: 0 auto;
+        }
+        .footer-section h4 { color: var(--accent); margin-bottom: 20px; font-size: 0.9rem; }
+        .footer-section a { color: #666; text-decoration: none; display: block; margin-bottom: 10px; font-size: 0.85rem; }
+        .footer-section a:hover { color: var(--white); }
+
+
+        .made-in { margin-top: 80px; font-style: italic; color: #444; border-top: 1px solid #111; padding-top: 20px; }
+    </style>
+</head>
+<body>
+
+
+    <header>
+        <div class="logo">WP.Store</div>
+        <div class="cart-container">
+            <span style="font-size: 1.8rem;">🛒</span>
+            <span class="cart-badge" id="cart-count">0</span>
+        </div>
+    </header>
+
+
+    <main>
+        <section class="hero">
+            <h1>L'E-commerce de Demain.</h1>
+            <p>"Vendez plus, gérez moins – La puissance WordPress au service de votre commerce."</p>
+            <input type="text" class="search-bar" placeholder="Rechercher parmi nos 14 articles...">
+        </section>
+
+
+        <!-- Grille de 14 articles (8 originaux + 6 nouveaux) -->
+        <section class="product-grid">
+            <!-- Article 1 à 8 (Exemple répété pour la structure) -->
+            <div class="product-card">
+                <div class="img-box"><img src="https://images.unsplash.com"></div>
+                <h3>Sport Red Edition</h3>
+                <span class="price">149,00 €</span>
+                <button class="btn-buy" onclick="addToCart()">ACHETER</button>
+            </div>
+            
+            <div class="product-card">
+                <div class="img-box"><img src="https://images.unsplash.com"></div>
+                <h3>Watch Gold Premium</h3>
+                <span class="price">299,00 €</span>
+                <button class="btn-buy" onclick="addToCart()">ACHETER</button>
+            </div>
+
+
+            <div class="product-card">
+                <div class="img-box"><img src="https://images.unsplash.com"></div>
+                <h3>Studio Beats Pro</h3>
+                <span class="price">199,00 €</span>
+                <button class="btn-buy" onclick="addToCart()">ACHETER</button>
+            </div>
+
+
+            <!-- ... Répète ce bloc jusqu'à avoir 14 articles avec des images différentes ... -->
+            <!-- J'utilise les mêmes images pour l'exemple mais tu peux changer les liens SRC -->
+            <div class="product-card"><div class="img-box"><img src="https://images.unsplash.com"></div><h3>Caméra Retro</h3><span 
+            <div class="product-card"><div class="img-box"><img src="https://images.unsplash.com"></div><h3>Drone Sky</h3><span cla
+            <div class="product-card"><div class="img-box"><img src="https://images.unsplash.com"></div><h3>Essence Nuit</h3><span 
+            <div class="product-card"><div class="img-box"><img src="https://images.unsplash.com"></div><h3>Lunettes Dark</h3><span
+            <div class="product-card"><div class="img-box"><img src="https://images.unsplash.com"></div><h3>Chaise Office</h3><span
+            
+            <!-- Les 6 Nouveaux Articles -->
+            <div class="product-card"><div class="img-box"><img src="https://images.unsplash.com"></div><h3>Sneakers White</h3><spa
+            <div class="product-card"><div class="img-box"><img src="https://images.unsplash.com"></div><h3>Sac Cuir Luxe</h3><span
+            <div class="product-card"><div class="img-box"><img src="https://images.unsplash.com"></div><h3>Running Blue</h3><span 
+            <div class="product-card"><div class="img-box"><img src="https://images.unsplash.com"></div><h3>Phone Gold</h3><span cl
+            <div class="product-card"><div class="img-box"><img src="https://images.unsplash.com"></div><h3>Laptop Pro</h3><span cl
+            <div class="product-card"><div class="img-box"><img src="https://images.unsplash.com"></div><h3>Casque DJ</h3><span cla
+        </section>
+
+
+        <section class="testimonials">
+            <h2>Les attentes de nos clients</h2>
+            <div class="testi-grid">
+                <div class="testi-card"><p>"Design signé Yanick Paulin jeune creatif et tres chercheur."</p><strong>ALEX MBARGA</st
+                <div class="testi-card"><p>"L'excellence d'Edéa tout pour la gloire d`un etablissement extraordinaire ."</p><strong
+            </div>
+        </section>
+    </main>
+
+
+    <footer>
+        <div class="author-name">MBOWOU PEFETE YANICK PAULIN</div>
+        <span class="school-tag">DÉVELOPPEUR — LYCÉE BILINGUE D'EDÉA</span>
+        
+        <div class="footer-links">
+            <div class="footer-section"><h4>SITES WEB</h4><a href="#">Boutique</a><a href="#">Aide</a></div>
+            <div class="footer-section"><h4>LÉGAL</h4><a href="#">Mentions</a><a href="#">CGV</a></div>
+            <div class="footer-section"><h4>SOCIAL</h4><a href="#">Facebook</a><a href="#">Instagram</a></div>
+        </div>
+
+
+        <div class="made-in">Made in Cameroon by Lycée Bilingue d'Edéa</div>
+        <p style="color: #222; margin-top: 15px; font-size: 0.7rem;">&copy; 2026 WP.Store. All Rights Reserved.</p>
+    </footer>
+
+
+    <script>
+        let count = 0;
+        function addToCart() {
+            count++;
+            const badge = document.getElementById('cart-count');
+            badge.style.display = 'block';
+            badge.innerText = count;
+        }
+    </script>
+</body>
+</html>
